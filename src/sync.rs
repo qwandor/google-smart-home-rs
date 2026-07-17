@@ -83,6 +83,16 @@ pub mod response {
     #[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
     #[serde(rename_all = "camelCase")]
     pub struct Attributes {
+        // Attributes for Brightness trait.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub command_only_brightness: Option<bool>,
+
+        // Attributes for CameraStream trait.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub camera_stream_supported_protocols: Option<Vec<String>>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub camera_stream_need_auth_token: Option<bool>,
+
         // Attributes for ColorSetting trait.
         #[serde(skip_serializing_if = "Option::is_none")]
         pub color_model: Option<ColorModel>,
@@ -90,6 +100,60 @@ pub mod response {
         pub color_temperature_range: Option<ColorTemperatureRange>,
         #[serde(skip_serializing_if = "Option::is_none")]
         pub command_only_color_setting: Option<bool>,
+
+        // Attributes for EnergyStorage trait.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub query_only_energy_storage: Option<bool>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub energy_storage_distance_unit_for_ux: Option<DistanceUnit>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub is_rechargeable: Option<bool>,
+
+        // Attributes for HumiditySetting trait.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub humidity_setpoint_range: Option<HumiditySetpointRange>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub command_only_humidity_setting: Option<bool>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub query_only_humidity_setting: Option<bool>,
+
+        // Attributes for LightEffects trait.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub default_color_loop_duration: Option<u32>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub default_sleep_duration: Option<u32>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub default_wake_duration: Option<u32>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub supported_effects: Option<Vec<LightEffect>>,
+
+        // Attributes for Modes trait.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub available_modes: Option<Vec<AvailableMode>>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub command_only_modes: Option<bool>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub query_only_modes: Option<bool>,
+
+        // Attributes for OnOff trait.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub command_only_on_off: Option<bool>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub query_only_on_off: Option<bool>,
+
+        // Attributes for Scene trait.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub scene_reversible: Option<bool>,
+
+        // Attributes for SensorState trait.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub sensor_states_supported: Option<Vec<SensorStatesSupported>>,
+
+        // Attributes for StartStop trait.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub pausable: Option<bool>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub available_zones: Option<Vec<String>>,
 
         // Attributes for TemperatureSetting trait.
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -104,6 +168,67 @@ pub mod response {
         pub thermostat_temperature_range: Option<ThermostatTemperatureRange>,
         #[serde(skip_serializing_if = "Option::is_none")]
         pub thermostat_temperature_unit: Option<ThermostatTemperatureUnit>,
+
+        // Attributes for Timer trait.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub max_timer_limit_sec: Option<u32>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub command_only_timer: Option<bool>,
+
+        // Attributes for Toggles trait.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub available_toggles: Option<Vec<AvailableToggle>>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub command_only_toggles: Option<bool>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub query_only_toggles: Option<bool>,
+
+        // Attributes for Volume trait.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub volume_max_level: Option<u32>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub volume_can_mute_and_unmute: Option<bool>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub volume_default_percentage: Option<u8>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub level_step_size: Option<u32>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub command_only_volume: Option<bool>,
+    }
+
+    #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[serde(rename_all = "camelCase")]
+    pub enum LightEffect {
+        ColorLoop,
+        Sleep,
+        Wake,
+    }
+
+    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    pub struct AvailableMode {
+        pub name: String,
+        pub name_values: Vec<NameValue>,
+        pub settings: Vec<ModeSetting>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub ordered: Option<bool>,
+    }
+
+    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    pub struct NameValue {
+        pub name_synonym: Vec<String>,
+        pub lang: String,
+    }
+
+    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    pub struct ModeSetting {
+        pub setting_name: String,
+        pub setting_values: Vec<SettingValue>,
+    }
+
+    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    pub struct SettingValue {
+        pub setting_synonym: Vec<String>,
+        pub lang: String,
     }
 
     #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -120,6 +245,44 @@ pub mod response {
         Hsv,
     }
 
+    #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[serde(rename_all = "UPPERCASE")]
+    pub enum DistanceUnit {
+        Kilometers,
+        Miles,
+    }
+
+    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[serde(rename_all = "camelCase")]
+    pub struct HumiditySetpointRange {
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub min_percent: Option<u8>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub max_percent: Option<u8>,
+    }
+
+    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[serde(rename_all = "camelCase")]
+    pub struct SensorStatesSupported {
+        pub name: String,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub descriptive_capabilities: Option<DescriptiveCapabilities>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        pub numeric_capabilities: Option<NumericCapabilities>,
+    }
+
+    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[serde(rename_all = "camelCase")]
+    pub struct DescriptiveCapabilities {
+        pub available_states: Vec<String>,
+    }
+
+    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[serde(rename_all = "camelCase")]
+    pub struct NumericCapabilities {
+        pub raw_value_unit: String,
+    }
+
     #[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]
     #[serde(rename_all = "camelCase")]
     pub struct ThermostatTemperatureRange {
@@ -131,6 +294,13 @@ pub mod response {
     pub enum ThermostatTemperatureUnit {
         C,
         F,
+    }
+
+    #[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]
+    #[serde(rename_all = "camelCase")]
+    pub struct AvailableToggle {
+        pub name: String,
+        pub name_values: Vec<NameValue>,
     }
 
     #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
