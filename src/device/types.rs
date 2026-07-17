@@ -20,6 +20,8 @@ pub enum Type {
     Bathtub,
     #[serde(rename = "action.devices.types.BED")]
     Bed,
+    #[serde(rename = "action.devices.types.BLANKET")]
+    Blanket,
     #[serde(rename = "action.devices.types.BLENDER")]
     Blender,
     #[serde(rename = "action.devices.types.BLINDS")]
@@ -64,6 +66,8 @@ pub enum Type {
     Freezer,
     #[serde(rename = "action.devices.types.FRYER")]
     Fryer,
+    #[serde(rename = "action.devices.types.GAME_CONSOLE")]
+    GameConsole,
     #[serde(rename = "action.devices.types.GARAGE")]
     Garage,
     #[serde(rename = "action.devices.types.GATE")]
@@ -102,6 +106,8 @@ pub enum Type {
     Petfeeder,
     #[serde(rename = "action.devices.types.PRESSURECOOKER")]
     Pressurecooker,
+    #[serde(rename = "action.devices.types.PUMP")]
+    Pump,
     #[serde(rename = "action.devices.types.RADIATOR")]
     Radiator,
     #[serde(rename = "action.devices.types.REFRIGERATOR")]

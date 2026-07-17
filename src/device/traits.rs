@@ -46,6 +46,8 @@ pub enum Trait {
     NetworkControl,
     #[serde(rename = "action.devices.traits.ObjectDetection")]
     ObjectDetection,
+    #[serde(rename = "action.devices.traits.OccupancySensing")]
+    OccupancySensing,
     #[serde(rename = "action.devices.traits.OnOff")]
     OnOff,
     #[serde(rename = "action.devices.traits.OpenClose")]
