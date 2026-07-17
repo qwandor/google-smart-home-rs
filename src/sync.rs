@@ -238,7 +238,7 @@ pub mod response {
         pub temperature_max_k: u64,
     }
 
-    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
     #[serde(rename_all = "camelCase")]
     pub enum ColorModel {
         Rgb,
@@ -290,7 +290,7 @@ pub mod response {
         pub max_threshold_celcius: f64,
     }
 
-    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
     pub enum ThermostatTemperatureUnit {
         C,
         F,
