@@ -25,7 +25,7 @@ pub mod request {
     }
 
     /// Device target to execute.
-    #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+    #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Hash)]
     #[serde(rename_all = "camelCase")]
     pub struct PayloadCommandDevice {
         /// Device ID, as per the ID provided in SYNC.

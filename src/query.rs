@@ -7,7 +7,7 @@ pub mod request {
     use super::*;
 
     /// QUERY request payload.
-    #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+    #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Hash)]
     #[serde(rename_all = "camelCase")]
     pub struct Payload {
         /// List of target devices.
@@ -15,7 +15,7 @@ pub mod request {
     }
 
     /// QUERY request payload.
-    #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+    #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Hash)]
     #[serde(rename_all = "camelCase")]
     pub struct PayloadDevice {
         /// Device ID, as per the ID provided in SYNC.
@@ -51,7 +51,7 @@ pub mod response {
         pub debug_string: Option<String>,
 
         /// Map of devices. Maps developer device ID to object of state properties.
-        pub devices: std::collections::HashMap<String, PayloadDevice>,
+        pub devices: HashMap<String, PayloadDevice>,
     }
 
     /// Device execution result.
@@ -177,7 +177,7 @@ pub mod response {
         pub is_muted: Option<bool>,
     }
 
-    #[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]
+    #[derive(Clone, Debug, Deserialize, PartialEq, Serialize, PartialOrd)]
     #[serde(rename_all = "camelCase")]
     pub enum Color {
         TemperatureK(u64),
@@ -189,7 +189,7 @@ pub mod response {
         },
     }
 
-    #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+    #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize, Hash, Ord, PartialOrd)]
     #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
     pub enum DescriptiveCapacityRemaining {
         CriticallyLow,
@@ -199,14 +199,14 @@ pub mod response {
         Full,
     }
 
-    #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+    #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize, Hash, Ord, PartialOrd)]
     #[serde(rename_all = "camelCase")]
     pub struct Capacity {
         pub raw_value: u64,
         pub unit: CapacityUnit,
     }
 
-    #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+    #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize, Hash, Ord, PartialOrd)]
     #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
     pub enum CapacityUnit {
         Seconds,
@@ -216,7 +216,7 @@ pub mod response {
         KilowattHours,
     }
 
-    #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+    #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize, Hash, Ord, PartialOrd)]
     #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
     pub enum Occupancy {
         Occupied,
@@ -224,7 +224,7 @@ pub mod response {
         UnknownOccupancyState,
     }
 
-    #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+    #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, PartialOrd)]
     #[serde(rename_all = "camelCase")]
     pub struct CurrentSensorStateData {
         pub name: String,
@@ -238,7 +238,7 @@ pub mod response {
         pub alarm_silence_state: Option<AlarmSilenceState>,
     }
 
-    #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+    #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize, Hash, Ord, PartialOrd)]
     #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
     pub enum AlarmState {
         Idle,
@@ -249,7 +249,7 @@ pub mod response {
         Alarm,
     }
 
-    #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+    #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize, Hash, Ord, PartialOrd)]
     #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
     pub enum AlarmSilenceState {
         Allowed,
@@ -257,7 +257,7 @@ pub mod response {
         Silenced,
     }
 
-    #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+    #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize, Hash, Ord, PartialOrd)]
     #[serde(rename_all = "camelCase")]
     pub struct CurrentStatusReport {
         #[serde(skip_serializing_if = "Option::is_none")]

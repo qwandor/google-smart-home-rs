@@ -80,7 +80,7 @@ pub mod response {
         pub other_device_ids: Option<Vec<PayloadOtherDeviceID>>,
     }
 
-    #[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
+    #[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize, PartialOrd)]
     #[serde(rename_all = "camelCase")]
     pub struct Attributes {
         // Attributes for Brightness trait.
@@ -196,7 +196,7 @@ pub mod response {
         pub command_only_volume: Option<bool>,
     }
 
-    #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize, Hash, Ord, PartialOrd)]
     #[serde(rename_all = "camelCase")]
     pub enum LightEffect {
         ColorLoop,
@@ -204,7 +204,7 @@ pub mod response {
         Wake,
     }
 
-    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize, Hash, Ord, PartialOrd)]
     pub struct AvailableMode {
         pub name: String,
         pub name_values: Vec<NameValue>,
@@ -213,46 +213,46 @@ pub mod response {
         pub ordered: Option<bool>,
     }
 
-    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize, Hash, Ord, PartialOrd)]
     pub struct NameValue {
         pub name_synonym: Vec<String>,
         pub lang: String,
     }
 
-    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize, Hash, Ord, PartialOrd)]
     pub struct ModeSetting {
         pub setting_name: String,
         pub setting_values: Vec<SettingValue>,
     }
 
-    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize, Hash, Ord, PartialOrd)]
     pub struct SettingValue {
         pub setting_synonym: Vec<String>,
         pub lang: String,
     }
 
-    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize, Hash, Ord, PartialOrd)]
     #[serde(rename_all = "camelCase")]
     pub struct ColorTemperatureRange {
         pub temperature_min_k: u64,
         pub temperature_max_k: u64,
     }
 
-    #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize, Hash, Ord, PartialOrd)]
     #[serde(rename_all = "camelCase")]
     pub enum ColorModel {
         Rgb,
         Hsv,
     }
 
-    #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize, Hash, Ord, PartialOrd)]
     #[serde(rename_all = "UPPERCASE")]
     pub enum DistanceUnit {
         Kilometers,
         Miles,
     }
 
-    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize, Hash, Ord, PartialOrd)]
     #[serde(rename_all = "camelCase")]
     pub struct HumiditySetpointRange {
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -261,7 +261,7 @@ pub mod response {
         pub max_percent: Option<u8>,
     }
 
-    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize, Hash, Ord, PartialOrd)]
     #[serde(rename_all = "camelCase")]
     pub struct SensorStatesSupported {
         pub name: String,
@@ -271,39 +271,39 @@ pub mod response {
         pub numeric_capabilities: Option<NumericCapabilities>,
     }
 
-    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize, Hash, Ord, PartialOrd)]
     #[serde(rename_all = "camelCase")]
     pub struct DescriptiveCapabilities {
         pub available_states: Vec<String>,
     }
 
-    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize, Hash, Ord, PartialOrd)]
     #[serde(rename_all = "camelCase")]
     pub struct NumericCapabilities {
         pub raw_value_unit: String,
     }
 
-    #[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]
+    #[derive(Clone, Debug, Deserialize, PartialEq, Serialize, PartialOrd)]
     #[serde(rename_all = "camelCase")]
     pub struct ThermostatTemperatureRange {
         pub min_threshold_celsius: f64,
         pub max_threshold_celcius: f64,
     }
 
-    #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+    #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize, Hash, Ord, PartialOrd)]
     pub enum ThermostatTemperatureUnit {
         C,
         F,
     }
 
-    #[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]
+    #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize, Hash, Ord, PartialOrd)]
     #[serde(rename_all = "camelCase")]
     pub struct AvailableToggle {
         pub name: String,
         pub name_values: Vec<NameValue>,
     }
 
-    #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+    #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Hash, Ord, PartialOrd)]
     #[serde(rename_all = "camelCase")]
     pub struct PayloadDeviceName {
         /// List of names provided by the developer rather than the user, often manufacturer names, SKUs, etc.
@@ -317,7 +317,7 @@ pub mod response {
         pub nicknames: Option<Vec<String>>,
     }
 
-    #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+    #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Hash, Ord, PartialOrd)]
     #[serde(rename_all = "camelCase")]
     pub struct PayloadDeviceInfo {
         /// Especially useful when the developer is a hub for other devices.
@@ -335,7 +335,7 @@ pub mod response {
         pub sw_version: Option<String>,
     }
 
-    #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+    #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Hash, Ord, PartialOrd)]
     #[serde(rename_all = "camelCase")]
     pub struct PayloadOtherDeviceID {
         /// The agent's ID. Generally, this is the project ID in the Actions console.

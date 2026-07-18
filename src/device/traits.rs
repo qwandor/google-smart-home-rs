@@ -1,7 +1,7 @@
 use serde::Deserialize;
 use serde::Serialize;
 
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Hash)]
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Hash, Ord, PartialOrd)]
 #[non_exhaustive]
 pub enum Trait {
     #[serde(rename = "action.devices.traits.AppSelector")]

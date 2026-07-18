@@ -2,14 +2,14 @@ use serde::Deserialize;
 use serde::Serialize;
 use std::collections::HashMap;
 
-#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize, Hash, Ord, PartialOrd)]
 #[serde(rename_all = "camelCase")]
 pub struct BrightnessAbsolute {
     /// Brightness percentage.
     pub brightness: u8,
 }
 
-#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize, Hash, Ord, PartialOrd)]
 #[serde(untagged, rename_all = "camelCase")]
 pub enum BrightnessRelative {
     /// Brightness percentage to change.
@@ -18,13 +18,13 @@ pub enum BrightnessRelative {
     Weight { brightness_relative_weight: i8 },
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, PartialOrd)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorAbsolute {
     pub color: Color,
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, PartialOrd)]
 #[serde(rename_all = "camelCase")]
 pub struct Color {
     pub name: Option<String>,
@@ -32,7 +32,7 @@ pub struct Color {
     pub value: ColorValue,
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, PartialOrd)]
 #[serde(untagged, rename_all = "camelCase")]
 pub enum ColorValue {
     Temperature {
@@ -48,7 +48,7 @@ pub enum ColorValue {
     },
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, PartialOrd)]
 #[serde(rename_all = "camelCase")]
 pub struct Hsv {
     pub hue: f64,
@@ -56,31 +56,31 @@ pub struct Hsv {
     pub value: f64,
 }
 
-#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize, Hash, Ord, PartialOrd)]
 #[serde(rename_all = "camelCase")]
 pub struct OnOff {
     pub on: bool,
 }
 
-#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize, Hash, Ord, PartialOrd)]
 #[serde(rename_all = "camelCase")]
 pub struct OpenClose {
     pub open_percent: u8,
 }
 
-#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize, Hash, Ord, PartialOrd)]
 #[serde(rename_all = "camelCase")]
 pub struct Charge {
     pub charge: bool,
 }
 
-#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize, Hash, Ord, PartialOrd)]
 #[serde(rename_all = "camelCase")]
 pub struct SetHumidity {
     pub humidity: u8,
 }
 
-#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize, Hash, Ord, PartialOrd)]
 #[serde(rename_all = "camelCase")]
 pub enum HumidityRelative {
     HumidityRelativePercent(i8),
@@ -93,13 +93,13 @@ pub struct SetModes {
     pub update_mode_settings: HashMap<String, String>,
 }
 
-#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize, Hash, Ord, PartialOrd)]
 #[serde(rename_all = "camelCase")]
 pub struct ActivateScene {
     pub deactive: bool,
 }
 
-#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize, Hash, Ord, PartialOrd)]
 #[serde(rename_all = "camelCase")]
 pub struct StartStop {
     pub start: bool,
@@ -109,7 +109,7 @@ pub struct StartStop {
     pub multiple_zones: Option<Vec<String>>,
 }
 
-#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize, Hash, Ord, PartialOrd)]
 #[serde(rename_all = "camelCase")]
 pub struct PauseUnpause {
     pub pause: bool,
